@@ -1,0 +1,12 @@
+import { Link, useParams } from 'react-router-dom'
+import ResultadoPokemon from '../components/ResultadoPokemon/ResultadoPokemon'
+import Card from '../components/Card/Card'
+import FavoritarButton from '../components/FavoritarButton/FavoritarButton'
+import usePokemon from '../hooks/usePokemon'
+
+const nomes = { hp: 'Vida', attack: 'Ataque', defense: 'Defesa', 'special-attack': 'Ataque especial', 'special-defense': 'Defesa especial', speed: 'Velocidade' }
+export default function Detalhes() {
+  const { id } = useParams()
+  const busca = usePokemon(id)
+  return <><Link to="/explorar" className="text-sm text-zinc-500 hover:text-rose-500 dark:text-zinc-400">← Voltar para explorar</Link><div className="mb-8 mt-6"><p className="text-xs tracking-widest text-rose-600 dark:text-rose-400">CONHEÇA MAIS DE PERTO</p><h1 className="mt-3 font-display text-4xl font-semibold">Detalhes do Pokémon</h1><p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">Identificador na URL: {id}</p></div><ResultadoPokemon busca={busca}>{busca.dados && <FavoritarButton pokemon={busca.dados} />}</ResultadoPokemon>{busca.status === 'success' && <div className="mt-6 grid gap-5 md:grid-cols-2"><Card><h2 className="font-display text-xl font-semibold">Atributos base</h2><dl className="mt-5 space-y-4">{(busca.dados.stats ?? []).map(({ stat, base_stat }) => <div key={stat.name}><div className="mb-2 flex justify-between gap-4 text-sm"><dt className="text-zinc-500 dark:text-zinc-400">{nomes[stat.name] ?? stat.name}</dt><dd className="font-mono">{base_stat}</dd></div><div aria-hidden="true" className="h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800"><div className="h-1.5 rounded-full bg-rose-500" style={{ width: `${Math.min(100, base_stat / 255 * 100)}%` }} /></div></div>)}</dl></Card><Card><h2 className="font-display text-xl font-semibold">Habilidades</h2><ul className="mt-5 space-y-3">{(busca.dados.abilities ?? []).map(({ ability, is_hidden }) => <li key={ability.name} className="rounded-lg border border-zinc-200 px-4 py-3 text-sm capitalize dark:border-zinc-800">{ability.name.replaceAll('-', ' ')}{is_hidden && <span className="ml-2 text-xs text-rose-600 dark:text-rose-400">Oculta</span>}</li>)}</ul><p className="mt-5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">Os nomes de habilidades seguem a API. Os atributos são valores base, sem ajustes de nível, treino ou natureza.</p></Card></div>}</>
+}

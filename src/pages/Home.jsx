@@ -1,0 +1,9 @@
+import { Link } from 'react-router-dom'
+import Card from '../components/Card/Card'
+import ResultadoPokemon from '../components/ResultadoPokemon/ResultadoPokemon'
+import usePokemon from '../hooks/usePokemon'
+
+export default function Home() {
+  const busca = usePokemon('pikachu')
+  return <><div className="mb-12 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]"><div><p className="text-[10px] font-bold tracking-[0.2em] text-rose-600 dark:text-rose-400">UM UNIVERSO DE DESCOBERTAS</p><h1 className="mt-5 font-display text-5xl font-semibold leading-tight tracking-tight md:text-6xl">Conheça cada<br /><span className="text-rose-600 dark:text-rose-400">Pokémon.</span><br />No seu ritmo.</h1><p className="mt-6 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">Nomes, tipos e características em um só lugar. Uma experiência simples para explorar dados reais da PokeAPI.</p><Link to="/explorar" className="mt-7 inline-flex rounded-lg bg-rose-600 px-6 py-3 text-sm font-semibold text-white hover:bg-rose-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-400">Começar a explorar ↗</Link></div><ResultadoPokemon busca={busca}>{busca.dados && <Link to={`/pokemon/${busca.dados.id}`} className="inline-block text-sm font-semibold text-rose-600 underline dark:text-rose-400">Ver detalhes ↗</Link>}</ResultadoPokemon></div><div className="grid gap-5 md:grid-cols-3">{[['01','Busque pelo nome','Digite um nome ou número para encontrar um Pokémon.'],['02','Conheça os detalhes','Confira tipos, peso e altura com dados da API.'],['03','Escolha seu tema','Alterne entre claro e escuro; sua preferência fica salva.']].map(([numero,titulo,descricao]) => <Card key={numero}><span className="font-mono text-xs text-rose-600 dark:text-rose-400">{numero}</span><h2 className="mt-4 font-display text-lg font-semibold">{titulo}</h2><p className="mt-3 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">{descricao}</p></Card>)}</div></>
+}

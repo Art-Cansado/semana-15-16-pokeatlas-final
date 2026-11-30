@@ -1,0 +1,9 @@
+import { NavLink } from 'react-router-dom'
+import Button from '../Button/Button'
+import useTema from '../../hooks/useTema'
+
+export default function Header() {
+  const { tema, alternarTema } = useTema()
+  const linkClass = ({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 ${isActive ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300' : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800'}`
+  return <header className="border-b border-zinc-200 bg-white/95 dark:border-zinc-800 dark:bg-zinc-950/95"><a href="#conteudo" className="sr-only focus:not-sr-only focus:block focus:bg-rose-600 focus:p-3 focus:text-white">Pular para o conteúdo</a><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5"><NavLink to="/" className="flex items-center gap-3 font-display text-lg font-bold"><span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-rose-600 text-lg text-white">◉</span>PokéAtlas<span className="hidden text-[10px] font-medium tracking-widest text-zinc-500 sm:inline">EXPLORE. DESCUBRA.</span></NavLink><div className="flex flex-wrap items-center gap-3"><nav aria-label="Navegação principal" className="flex flex-wrap gap-1"><NavLink to="/" end className={linkClass}>Início</NavLink><NavLink to="/explorar" className={linkClass}>Explorar</NavLink><NavLink to="/favoritos" className={linkClass}>Favoritos</NavLink><NavLink to="/sobre" className={linkClass}>Sobre</NavLink></nav><Button variant="secondary" onClick={alternarTema} aria-label={`Ativar tema ${tema === 'dark' ? 'claro' : 'escuro'}`}><span aria-hidden="true">{tema === 'dark' ? '☀' : '☾'}</span><span className="sr-only sm:not-sr-only">{tema === 'dark' ? 'Claro' : 'Escuro'}</span></Button></div></div></header>
+}

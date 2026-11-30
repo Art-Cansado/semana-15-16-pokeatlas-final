@@ -1,0 +1,8 @@
+import { useState } from 'react'
+import Card from '../Card/Card'
+
+export default function PokemonCard({ pokemon, children }) {
+  const [falhou, setFalhou] = useState(false)
+  const imagem = pokemon.sprites?.other?.['official-artwork']?.front_default ?? pokemon.sprites?.front_default
+  return <Card><div className="grid items-center gap-7 sm:grid-cols-2"><div className="grid min-h-60 place-items-center rounded-xl bg-gradient-to-br from-rose-100 to-zinc-100 dark:from-rose-950 dark:to-zinc-950">{imagem && !falhou ? <img src={imagem} alt={`Ilustração de ${pokemon.name}`} width="256" height="256" className="h-56 w-56 object-contain" onError={() => setFalhou(true)} /> : <span className="text-sm text-zinc-500">Imagem indisponível</span>}</div><div><p className="font-mono text-xs text-rose-600 dark:text-rose-400">POKÉMON #{String(pokemon.id).padStart(3, '0')}</p><h2 className="mt-3 font-display text-4xl font-semibold capitalize">{pokemon.name}</h2><div className="mt-4 flex flex-wrap gap-2">{pokemon.types.map(({ type }) => <span key={type.name} className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">{type.name}</span>)}</div><dl className="mt-6 grid grid-cols-2 gap-4"><div><dt className="text-xs text-zinc-500 dark:text-zinc-400">Altura</dt><dd className="mt-1 text-xl">{(pokemon.height / 10).toLocaleString('pt-BR')} m</dd></div><div><dt className="text-xs text-zinc-500 dark:text-zinc-400">Peso</dt><dd className="mt-1 text-xl">{(pokemon.weight / 10).toLocaleString('pt-BR')} kg</dd></div></dl>{children && <div className="mt-6">{children}</div>}</div></div></Card>
+}
